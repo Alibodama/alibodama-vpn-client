@@ -17,12 +17,14 @@ The repository already has Issues, Projects and Wiki enabled. Actions run CI and
 Repository agents are stored in `.github/agents/*.agent.md`. On GitHub, open the **Agents** tab, choose this repository in the agent selector, and select a specialist profile. Availability depends on the user's Copilot plan and repository policy.
 
 ## Actions
-- `build.yml`: tests and multi-platform release artifacts.
+- `build.yml`: tests and multi-platform release artifacts, including Flutter analysis and tests.
 - `publish-version.yml`: creates and dispatches a versioned release build after CI.
 - `docker.yml`: builds the Linux core container.
-- `codeql.yml`: CodeQL analysis for Go and Java/Kotlin.
+- `codeql.yml`: CodeQL analysis for the Go core using the supported autobuild path.
 - `dependency-review.yml`: reviews changed dependency manifests and blocks newly introduced high-severity vulnerabilities.
 - `scorecard.yml`: weekly OpenSSF supply-chain security analysis.
+
+The CodeQL workflow currently scans Go. The Android Java/Kotlin bridge is built and checked by the main Flutter/Gradle CI; CodeQL's automatic builder could not identify the Flutter-managed Gradle build without first generating the Go AAR. Add a Java/Kotlin CodeQL job only after its explicit manual build steps are validated.
 
 **Dependency Review prerequisite:** GitHub reported that Dependency Graph is not enabled for this repository. Open **Settings → Security → Code security and analysis** and enable **Dependency graph** first. Dependency Review is intentionally limited to dependency-manifest pull requests so unrelated documentation and code changes are not marked red while the setting is off.
 
