@@ -59,22 +59,6 @@ The upstream service determines account eligibility, available regions, usage li
 - **Localized interface** — 15 application locales, including English and Persian.
 - **Open development** — source code, build scripts, tests, and CI workflows are maintained in this repository.
 
-## Screenshots
-
-<p align="center">
-  <img src="docs/screenshots/main.webp" width="760" alt="Alibodama VPN desktop dashboard">
-</p>
-
-<p align="center">
-  <img src="docs/screenshots/phone_01.webp" width="230" alt="Mobile home screen">
-  <img src="docs/screenshots/phone_02.webp" width="230" alt="Mobile locations screen">
-  <img src="docs/screenshots/phone_03.webp" width="230" alt="Mobile insights screen">
-</p>
-
-<p align="center">
-  <img src="docs/screenshots/web.webp" width="760" alt="Local web administration dashboard">
-</p>
-
 ## Download
 
 Download the latest published build from **[GitHub Releases](https://github.com/Alibodama/alibodama-vpn-client/releases/latest)**. The actual files attached to a release are the source of truth for that version; do not assume every package is present in every release.
