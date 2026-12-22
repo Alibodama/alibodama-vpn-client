@@ -1,174 +1,180 @@
-<div align="center" dir="ltr">
+<div align="center">
 
-[🇺🇸 English](../../README.md) &nbsp;/&nbsp; **🇮🇷 فارسی** &nbsp;/&nbsp; [🇨🇳 简体中文](README_zh.md) &nbsp;/&nbsp; [🇷🇺 Русский](README_ru.md)
+[🇺🇸 English](../../README.md) · **🇮🇷 فارسی**
+
+<img src="../images/logo.png" width="112" alt="Alibodama VPN logo">
+
+# Alibodama VPN
+
+**کلاینت متن‌باز و چندسکویی برای سرویس Firefox VPN / IP Protection**
+
+[دانلود آخرین نسخه](https://github.com/Alibodama/alibodama-vpn-client/releases/latest) · [مخزن GitHub](https://github.com/Alibodama/alibodama-vpn-client) · [گزارش مشکل](https://github.com/Alibodama/alibodama-vpn-client/issues)
 
 </div>
-<br>
 
-<p align="center"><img src="../images/logo.png" width="128" alt="Alibodma VPN"></p>
+> **پروژه‌ای مستقل و غیررسمی:** این برنامه توسط Alibodama توسعه داده می‌شود و محصول موزیلا، Guardian، Fastly یا Cloudflare نیست. این شرکت‌ها سازنده، مالک، حامی یا تأییدکننده این پروژه نیستند.
 
-<h1 align="center">Alibodma VPN</h1>
+## معرفی
 
-<p align="center" dir="rtl"><b>پروژه غیررسمی.</b> &rlm;Alibodma VPN یک پروژه مستقل است. موزیلا آن را نساخته، مالک آن نیست، از آن حمایت نمی‌کند، آن را تایید نکرده و هیچ ارتباطی با آن ندارد. <a href="#سلب-مسئولیت">سلب مسئولیت</a> را ببینید.</p>
+**Alibodama VPN** یک برنامه چندسکویی با رابط کاربری Flutter و هسته شبکه‌نویسی Go است. این برنامه برای اتصال به سرویس بالادستی Firefox VPN / IP Protection از حساب Firefox استفاده می‌کند. هسته Go ورود و تمدید نشست، مدیریت حساب و سهمیه، انتخاب موقعیت، پراکسی محلی، DNS، مسیریابی و عیب‌یابی را انجام می‌دهد.
+
+دسترسی حساب، مناطق قابل استفاده، سهمیه و محدودیت‌های ترافیکی را سرویس بالادستی تعیین می‌کند. این پروژه حساب جدید ایجاد نمی‌کند، سرور خروجی موزیلا را اداره نمی‌کند و دسترسی دائمی یا سهمیه مشخصی را تضمین نمی‌کند.
+
+## قابلیت‌ها
+
+- پشتیبانی از **Android، Windows، macOS و Linux**.
+- داشبورد اتصال، وضعیت حساب، سلامت مسیر و ابزارهای عیب‌یابی.
+- انتخاب موقعیت جغرافیایی، جست‌وجو، علاقه‌مندی‌ها و انتخاب خودکار مسیر سریع‌تر بر اساس تأخیر اندازه‌گیری‌شده.
+- ورود با Firefox Account و مدیریت چند حساب.
+- پایش سهمیه، تمدید نشست و جابه‌جایی حساب در صورت وجود حساب قابل استفاده دیگر.
+- پراکسی محلی **SOCKS5 و HTTP** برای برنامه‌های سازگار.
+- یکپارچگی VPN تمام‌دستگاه از طریق Android `VpnService` و قابلیت‌های TUN / System Proxy در سیستم‌عامل‌های پشتیبانی‌شده.
+- قوانین مسیریابی، Split Tunneling و امکان مستثنا کردن برنامه‌ها در اندروید.
+- تنظیمات DNS، بررسی نشت DNS، رهگیری مقصد و آمار مصرف.
+- یکپارچگی اختیاری Cloudflare WARP در نسخه‌هایی که موتور Aether مربوطه را همراه دارند.
+- روش‌های بازیابی اتصال مانند پراکسی بالادستی، TLS Fragmentation و رله درخواست‌های API مربوط به Guardian.
+- رابط کاربری بومی‌سازی‌شده در **۱۵ زبان** از جمله فارسی و انگلیسی.
+
+## تصاویر برنامه
+
+<p align="center">
+  <img src="../screenshots/main.webp" width="720" alt="داشبورد دسکتاپ Alibodama VPN">
+</p>
+
+<p align="center">
+  <img src="../screenshots/phone_01.webp" width="220" alt="صفحه اصلی موبایل">
+  <img src="../screenshots/phone_02.webp" width="220" alt="انتخاب موقعیت">
+  <img src="../screenshots/phone_03.webp" width="220" alt="آمار و اطلاعات">
+</p>
+
+## دانلود
+
+برای دریافت نسخه منتشرشده، وارد صفحه **[GitHub Releases](https://github.com/Alibodama/alibodama-vpn-client/releases/latest)** شوید. فایل‌های پیوست‌شده به همان Release ملاک هستند؛ ممکن است همه بسته‌ها در تمام نسخه‌ها منتشر نشده باشند.
+
+| سیستم‌عامل | بسته‌های قابل تولید در فرایند Build | پیشنهاد |
+| --- | --- | --- |
+| Android | فایل APK با معماری `arm64-v8a` در انتشار فعلی `v1.0.0` | مناسب گوشی‌ها و تبلت‌های اندرویدی ARM64؛ این فایل روی دستگاه‌های ۳۲بیتی نصب نمی‌شود. |
+| Windows | نصب‌کننده x64 و فایل ZIP قابل حمل | نصب‌کننده برای نصب معمولی؛ ZIP برای اجرای بدون نصب. |
+| macOS | فایل DMG و آرشیو tar.gz | برای نصب عادی از DMG استفاده کنید. |
+| Linux دسکتاپ | AppImage، DEB و RPM برای معماری‌های پشتیبانی‌شده | AppImage برای اجرای قابل حمل یا بسته متناسب با توزیع لینوکس. |
+| Linux سرور / روتر | بسته هسته Go برای معماری‌های پشتیبانی‌شده | راهنمای [Docker](../DOCKER.md) یا [OpenWrt](../OPENWRT.md) را ببینید. |
+
+**سازگاری اندروید در نسخه `v1.0.0`:** اندروید ۷ به بالا (API 24+) و پردازنده ARM شصت‌وچهاربیتی لازم است. فایل اندروید منتشرشده در حال حاضر `arm64-v8a` است؛ برای نسخه‌های بعدی، فایل‌های واقعی پیوست‌شده به صفحه انتشار را ملاک قرار دهید.
+
+### بررسی سلامت فایل دانلودشده
+
+در صورت وجود فایل `SHA256SUMS.txt` در صفحه انتشار، هش SHA-256 فایل دانلودشده را با مقدار ثبت‌شده مقایسه کنید. بعضی نسخه‌ها فایل امضای `SHA256SUMS.txt.sig` نیز دارند. صحت هش تنها زمانی قابل اتکاست که فایل چک‌سام را از منبع انتشار معتبر دریافت کرده باشید.
+
+## شروع سریع
+
+### اندروید
+
+1. فایل APK با معماری `arm64-v8a` را از [صفحه Releases](https://github.com/Alibodama/alibodama-vpn-client/releases/latest) دانلود کنید. نسخه `v1.0.0` به اندروید ۷ به بالا (API 24+) و دستگاه ARM64 نیاز دارد و APK سی‌ودوبیتی در این انتشار وجود ندارد.
+2. فایل را نصب کنید. ممکن است اندروید اجازه نصب از مرورگر یا فایل‌منیجر را درخواست کند.
+3. برنامه را باز کنید و با یک Firefox Account واجد شرایط وارد شوید.
+4. درخواست مجوز اتصال VPN اندروید را تأیید کنید.
+5. موقعیت دلخواه را انتخاب کنید یا حالت خودکار/سریع‌ترین را بزنید و اتصال را برقرار کنید.
+
+نسخه اندروید از سرویس VPN خود سیستم‌عامل استفاده می‌کند و قابلیت‌هایی مانند مستثنا کردن برنامه‌ها و کاشی Quick Settings را در دستگاه‌های سازگار ارائه می‌دهد.
+
+### ویندوز
+
+1. نصب‌کننده x64 یا فایل ZIP قابل حمل را از [صفحه Releases](https://github.com/Alibodama/alibodama-vpn-client/releases/latest) دریافت کنید.
+2. نصب‌کننده را اجرا کنید یا فایل ZIP را در پوشه دلخواه استخراج کنید.
+3. برنامه را باز کرده و ورود با Firefox Account را کامل کنید.
+4. موقعیت را انتخاب و اتصال را برقرار کنید. در صورت نمایش درخواست مجوز شبکه یا TUN، آن را بررسی و تأیید کنید.
+
+حالت مسیریابی و پراکسی سیستم در ویندوز قابل تنظیم است. برای جزئیات به [راهنمای اپراتور](../../core/doc/OPERATOR.md) مراجعه کنید.
+
+### macOS و Linux
+
+بسته متناسب با سیستم‌عامل و معماری خود را از [صفحه Releases](https://github.com/Alibodama/alibodama-vpn-client/releases/latest) دریافت کنید. برنامه را اجرا کنید، ورود را کامل کنید و مجوزهای احتمالی سیستم‌عامل را تأیید کنید. برای استفاده سروری یا روتر، از هسته Go استفاده می‌شود؛ راهنمای [Docker](../DOCKER.md) و [OpenWrt](../OPENWRT.md) را ببینید.
+
+## آدرس‌های محلی
+
+هنگامی که هسته در حال اجراست، آدرس‌های پیش‌فرض به شکل زیر هستند:
+
+| سرویس | آدرس پیش‌فرض | کاربرد |
+| --- | --- | --- |
+| پراکسی SOCKS5 / HTTP | `127.0.0.1:10810` | اتصال مرورگرها و برنامه‌های سازگار به پراکسی محلی. |
+| پنل وب | `http://127.0.0.1:10820/app/` | مدیریت حساب‌ها، تنظیمات، اتصال و گزارش‌ها. |
+
+این سرویس‌ها به‌صورت پیش‌فرض روی Loopback گوش می‌دهند. پورت پنل یا پراکسی را بدون احراز هویت و محافظت مناسب در اینترنت عمومی منتشر نکنید. برای استفاده از SOCKS5، در صورت نیاز گزینه DNS از طریق پراکسی را فعال کنید (در بعضی برنامه‌ها با `socks5h` مشخص می‌شود).
+
+## محدودیت‌های مهم شبکه
+
+Alibodama VPN یک کلاینت برای یک سرویس بالادستی مشخص است، نه یک سرور VPN عمومی. برخی محدودیت‌ها خارج از کنترل این پروژه‌اند:
+
+- پراکسی Mozilla ترافیک TCP را روی پورت‌های **80، 443، 8080 و 8443** می‌پذیرد. پورت‌های دلخواه مانند SSH روی 22 از این مسیر عبور نمی‌کنند.
+- UDP در SOCKS5 نیز فقط روی پورت‌های پشتیبانی‌شده قابل انتقال است: **80، 443، 3478، 8080، 8443 و بازه 49152 تا 65534**. پراکسی HTTP انتقال UDP ندارد.
+- انتقال اصلی HTTP/2 روی TLS است. HTTP/3 آزمایشی است و ممکن است در شبکه‌هایی که UDP را محدود می‌کنند Timeout بدهد؛ در صورت مشکل از HTTP/2 استفاده کنید.
+- WARP قابلیت اختیاری است و فقط در نسخه‌ها و شرایطی کار می‌کند که موتور مربوطه در دسترس باشد.
+- سهمیه، واجد شرایط بودن حساب، مناطق و زمان تمدید را سرویس بالادستی مشخص می‌کند و ممکن است تغییر کند.
+
+برای جزئیات فنی و رفع اشکال، [راهنمای اپراتور](../../core/doc/OPERATOR.md) را بخوانید.
+
+## حریم خصوصی و امنیت
+
+- اطلاعات ورود و نشست Firefox Account در پوشه داده محلی برنامه نگهداری می‌شود. از این پوشه محافظت کنید و آن را برای دیگران ارسال نکنید.
+- مستندات فعلی هسته، اطلاعات حساب را به‌صورت فایل JSON محلی با مجوز محدود مالک در Linux توصیف می‌کند؛ رمزگذاری مبتنی بر Windows DPAPI پیاده‌سازی نشده است. از حساب کاربری و دستگاه ویندوز خود محافظت کنید.
+- پنل وب محلی از HTTP استفاده می‌کند و برای دسترسی Loopback طراحی شده است. پورت `10820` را روی شبکه غیرقابل اعتماد منتشر نکنید.
+- کلید API، رمز OAuth، کلید خصوصی امضا، keystore اندروید، رمز عبور یا توکن واقعی حساب را داخل سورس، Commit، Issue، تصویر یا فایل انتشار قرار ندهید.
+- پیش از ارسال گزارش یا لاگ، ایمیل، توکن، رمز پراکسی و اطلاعات شخصی را حذف کنید.
+
+برای گزارش آسیب‌پذیری، [SECURITY.md](../../SECURITY.md) و برای تنظیم اسرار Build، [راهنمای Secrets](../SECRETS.md) را ببینید.
+
+## ساخت از سورس
+
+نسخه ابزارها از تنظیمات مخزن گرفته می‌شود:
+
+- Go: نسخه `1.27.2` در `core/go.mod`.
+- Flutter: نسخه `3.50.2` در Workflow ساخت.
+- Android: به JDK 21، Android SDK و نسخه NDK مشخص‌شده در Gradle نیاز دارد.
+- نصب‌کننده ویندوز: به PowerShell 7 و Inno Setup 6 نیاز دارد.
+
+آزمون هسته Go:
+
+```bash
+cd core
+go vet ./...
+go test ./...
+go vet -tags with_gvisor ./internal/tunstack/
+go test -tags with_gvisor ./internal/tunstack/
+```
+
+بررسی Flutter:
+
+```bash
+cd app
+flutter pub get
+flutter analyze
+flutter test
+```
+
+ساخت بسته‌ها با اسکریپت‌های متناسب در پوشه `scripts/` انجام می‌شود. Workflow انتشار در فایل [build.yml](../../.github/workflows/build.yml) قرار دارد و با Tag به شکل `vX.Y.Z` اجرا می‌شود.
+
+## مستندات بیشتر
+
+- [معماری هسته](../../core/doc/ARCHITECTURE.md)
+- [احراز هویت و حساب](../../core/doc/AUTHENTICATION.md)
+- [نشست‌ها و انتقال داده](../../core/doc/SESSIONS.md)
+- [تنظیمات و فایل‌های محلی](../../core/doc/CONFIGURATION.md)
+- [راهنمای اپراتور و رفع اشکال](../../core/doc/OPERATOR.md)
+- [راهنمای توسعه](../../core/doc/DEVELOPMENT.md)
+- [Docker](../DOCKER.md)
+- [OpenWrt](../OPENWRT.md)
+- [راه‌اندازی رله API](../relay/README.md)
+- [سیاست امنیتی](../../SECURITY.md)
+- [مشارکت در پروژه](../../CONTRIBUTING.md)
+
+## مشارکت و مجوز
+
+گزارش خطا و پیشنهاد قابلیت از طریق [Issues](https://github.com/Alibodama/alibodama-vpn-client/issues) و Pull Request پذیرفته می‌شود. لطفاً تغییرات رفتاری را همراه تست و مستندات مربوطه ارسال کنید و هیچ اطلاعات محرمانه یا فایل Build شده‌ای را به مخزن اضافه نکنید.
+
+این پروژه تحت مجوز **GNU GPL v3.0 (GPL-3.0)** منتشر می‌شود. متن مجوز در فایل [`LICENSE`](../../LICENSE) قرار دارد.
 
 <div align="center">
 
-[![Downloads](https://img.shields.io/github/downloads/alibodma/alibodma-vpn-client/total?style=flat-square&logo=github&label=Downloads)](https://github.com/alibodama/alibodma-vpn-client/releases)
-[![Last Version](https://img.shields.io/github/v/release/alibodma/alibodma-vpn-client?style=flat-square&label=Version)](https://github.com/alibodama/alibodma-vpn-client/releases/latest)
-[![License](https://img.shields.io/github/license/alibodma/alibodma-vpn-client?style=flat-square&label=License)](../../LICENSE)
-[![Telegram](https://img.shields.io/badge/Telegram-AlibodmaVPNClient-26A5E4?style=flat-square&logo=telegram&logoColor=white)](https://t.me/AlibodmaVPNClient)
-
-</div>
-
-<div dir="rtl">
-
-## &rlm;Alibodma VPN چیست؟
-
-&rlm;**Alibodma VPN** یک VPN رایگان و متن‌باز است که با حساب فایرفاکس (Firefox Account) کار می‌کند. اینترنت شما را از سرورهای موزیلا، روی زیرساخت **Fastly**، و با تونل‌های امن **HTTP/2 و HTTP/3** عبور می‌دهد.
-
-&rlm;برای **اندروید، ویندوز، مک و لینوکس**؛ کاملا رایگان، بدون تبلیغات.
-
-<p align="center"><a href="https://raw.githubusercontent.com/alibodma/alibodma-vpn-client/main/docs/screenshots/main.webp" target="_blank"><img src="../screenshots/main.webp" width="720" alt="Alibodma VPN"></a></p>
-
-## 🚀 امکانات اصلی
-
-✈️ چندپلتفرمی: اندروید، ویندوز، مک و لینوکس
-
-📺 اندروید TV: قابل استفاده با کنترل تلویزیون
-
-⭐ استفاده بسیار آسان با رابط کاربری ساده
-
-&rlm;🆓 سهمیه و شرایط دسترسی بر اساس حساب Firefox و سیاست سرویس بالادستی است و ممکن است تغییر کند.
-
-🌐 سرورهای موزیلا: انتخاب کشور با تست پینگ، یا انتخاب خودکار بهترین سرور
-
-⚡ اتصال سریع و پایدار با HTTP/2 و HTTP/3
-
-🔀 مسیریابی هوشمند (Split Tunneling): سایت‌ها و برنامه‌هایی که از VPN عبور نکنند را انتخاب کنید
-
-🧱 اگر شبکه شما اتصال را مسدود کند: فرگمنت TLS، پروکسی SOCKS5 بالادستی و [سرور رله](../relay/README.md)
-
-&rlm;🔒 DNS رمزگذاری‌شده (DNS over HTTPS)
-
-🌍 ۱۵ زبان، از جمله انگلیسی، فارسی، چینی و روسی
-
-🌙 پوسته روشن و تیره
-
-🛡 متن‌باز و قابل بررسی، با تمرکز بر حریم خصوصی
-
-🔄 نسخه‌های جدید از GitHub Releases دریافت می‌شوند؛ به‌روزرسانی خودکار داخل برنامه در این نسخه فعال نیست.
-
-## 📸 تصاویر
-
-<p align="center" dir="ltr">
-<img src="../screenshots/phone_01.webp" width="240" alt="Home">&nbsp;&nbsp;
-<img src="../screenshots/phone_02.webp" width="240" alt="Servers">&nbsp;&nbsp;
-<img src="../screenshots/phone_03.webp" width="240" alt="Settings">
-</p>
-
-## 📥 دانلود مستقیم
-
-<table>
-<thead align="right">
-<tr><th>سیستم‌عامل</th><th>دانلود</th></tr>
-</thead>
-<tbody align="right">
-<tr><td>اندروید</td><td><a href="https://github.com/alibodama/alibodma-vpn-client/releases/latest/download/Alibodma-VPN-Android-arm64-v8a.apk"><img src="https://img.shields.io/badge/APK-ARM64-2da44e?logo=android&logoColor=white" alt="APK ARM64"></a></td></tr>
-<tr><td>اندروید TV</td><td>نسخه ARM64 روی دستگاه‌های ۶۴بیتی سازگار</td></tr>
-<tr><td>ویندوز</td><td><a href="https://github.com/alibodama/alibodma-vpn-client/releases/latest/download/Alibodma-VPN-Windows-Setup-x64.exe"><img src="https://img.shields.io/badge/Setup-x64-0550ae?logo=windows&logoColor=white" alt="Setup x64"></a><br><a href="https://github.com/alibodama/alibodma-vpn-client/releases/latest/download/Alibodma-VPN-Windows-x64.zip"><img src="https://img.shields.io/badge/Portable-x64-0969da" alt="Portable x64"></a></td></tr>
-<tr><td>مک</td><td><a href="https://github.com/alibodama/alibodma-vpn-client/releases/latest/download/Alibodma-VPN-macOS.dmg"><img src="https://img.shields.io/badge/DMG-Universal-24292f?logo=apple&logoColor=white" alt="DMG Universal"></a></td></tr>
-<tr><td rowspan="3">لینوکس</td><td><a href="https://github.com/alibodama/alibodma-vpn-client/releases/latest/download/Alibodma-VPN-Linux-x86_64.AppImage"><img src="https://img.shields.io/badge/AppImage-x86__64-d1580a?logo=linux&logoColor=white" alt="AppImage x86_64"></a><br><a href="https://github.com/alibodama/alibodma-vpn-client/releases/latest/download/Alibodma-VPN-Linux-aarch64.AppImage"><img src="https://img.shields.io/badge/AppImage-ARM64-d1580a?logo=linux&logoColor=white" alt="AppImage ARM64"></a></td></tr>
-<tr><td><a href="https://github.com/alibodama/alibodma-vpn-client/releases/latest/download/Alibodma-VPN-Linux-amd64.deb"><img src="https://img.shields.io/badge/DEB-amd64-a80030?logo=debian&logoColor=white" alt="DEB amd64"></a><br><a href="https://github.com/alibodama/alibodma-vpn-client/releases/latest/download/Alibodma-VPN-Linux-arm64.deb"><img src="https://img.shields.io/badge/DEB-ARM64-a80030?logo=debian&logoColor=white" alt="DEB ARM64"></a><br><a href="https://github.com/alibodama/alibodma-vpn-client/releases/latest/download/Alibodma-VPN-Linux-x86_64.rpm"><img src="https://img.shields.io/badge/RPM-x86__64-294172?logo=fedora&logoColor=white" alt="RPM x86_64"></a><br><a href="https://github.com/alibodama/alibodma-vpn-client/releases/latest/download/Alibodma-VPN-Linux-aarch64.rpm"><img src="https://img.shields.io/badge/RPM-ARM64-294172?logo=fedora&logoColor=white" alt="RPM ARM64"></a></td></tr>
-<tr><td><a href="https://github.com/alibodama/alibodma-vpn-client/releases/latest/download/alibodma-vpn-core-linux-amd64.tar.gz"><img src="https://img.shields.io/badge/Core-amd64-f0883e?logo=linux&logoColor=white" alt="Core amd64"></a><br><a href="https://github.com/alibodama/alibodma-vpn-client/releases/latest/download/alibodma-vpn-core-linux-arm64.tar.gz"><img src="https://img.shields.io/badge/Core-ARM64-f0883e?logo=linux&logoColor=white" alt="Core ARM64"></a></td></tr>
-</tbody>
-</table>
-
-## نصب و راه‌اندازی اندروید
-
-این نسخه برای **اندروید ۷ به بالا (API 24+) و دستگاه‌های ARM64 با سیستم‌عامل ۶۴بیتی** ساخته شده است. APK نسخهٔ ۳۲بیتی در این انتشار وجود ندارد.
-
-1. فایل **Alibodma-VPN-Android-arm64-v8a.apk** را از جدول دانلود بالا یا صفحهٔ [Releases](https://github.com/Alibodama/alibodama-vpn-client/releases/latest) دریافت کنید.
-2. فایل را باز کنید. اگر اندروید اجازه نصب نداد، فقط برای همان مرورگر یا فایل‌منیجر، گزینهٔ **Install unknown apps / نصب برنامه‌های ناشناس** را فعال کنید.
-3. برنامه را اجرا کنید، **افزودن حساب** را بزنید و با حساب Mozilla/Firefox وارد شوید. ورود از صفحهٔ رسمی حساب Mozilla انجام می‌شود؛ در صورت درخواست، تأیید ایمیل یا کد دومرحله‌ای را کامل کنید.
-4. پس از اضافه شدن حساب، سرور را انتخاب کنید و **اتصال** را بزنید.
-5. پنجرهٔ سیستمی Android برای ایجاد اتصال VPN را تأیید کنید.
-
-**محدودیت مهم:** این برنامه یک کلاینت مستقل و غیررسمی است، نه محصول Mozilla. داشتن حساب به‌تنهایی تضمین نمی‌کند سرویس بالادستی برای هر حساب یا منطقه فعال باشد؛ دسترسی و سهمیه را همان سرویس‌دهنده تعیین می‌کند. اگر ورود یا اتصال از طرف سرویس رد شود، برنامه نمی‌تواند این محدودیت را دور بزند.
-
-**کدام فایل را دانلود کنم؟**
-
-- **اندروید:** فایل **ARM64** برای گوشی‌ها و دستگاه‌های اندرویدی ۶۴بیتی است؛ روی دستگاه‌های ۳۲بیتی نصب نمی‌شود.
-- **ویندوز:** **Setup** نصب‌کننده معمولی است؛ **Portable** بدون نصب، از هر پوشه‌ای اجرا می‌شود.
-- **لینوکس:** برای دسکتاپ **AppImage**؛ برای سرور **Core** (نه دسکتاپ) که با پنل تحت وب مدیریت می‌شود.
-
-## 💻 نصب و به‌روزرسانی در لینوکس و مک
-
-> کاربران ویندوز و اندروید به این بخش نیاز ندارند: فایل نصب را از جدول «دانلود مستقیم» بالا بگیرید.
-
-</div>
-
-```bash
-curl -fsSL https://raw.githubusercontent.com/alibodma/alibodma-vpn-client/main/install.sh | bash
-```
-
-<div dir="rtl">
-
-### 🌐 پنل تحت وب
-
-برای سرورهای لینوکس، Alibodma VPN یک **پنل تحت وب** دارد که در هر مرورگری باز می‌شود و همه امکانات برنامه را دارد: مدیریت حساب‌ها و حجم، انتخاب سرور و تست تاخیر، تست اتصال، لاگ زنده، و همه تنظیمات.
-
-<p align="center"><img src="../screenshots/web.webp" width="720" alt="Web panel"></p>
-
-- **آدرس پنل:** `http://SERVER-IP:10820/app/`&lrm;، با نام کاربری و رمز. آدرس دقیق در پایان نصب نمایش داده می‌شود.
-- **پروکسی:** SOCKS5 و HTTP روی پورت `10810`، با نام کاربری و رمز جدا.
-
-### ⌨️ مدیریت از ترمینال
-
-روی سرور، دستور `sudo alibodma-vpn` را بزنید تا منوی مدیریت باز شود:
-
-</div>
-
-```text
-$ sudo alibodma-vpn
-
-  Alibodma VPN
-  ────────────────────────────────────────────────────────────────────────────
-    Service     ● running
-    Autostart   on
-  ────────────────────────────────────────────────────────────────────────────
-   0) Exit
-  ────────────────────────────────────────────────────────────────────────────
-   1) Update                                   alibodma-vpn update
-   2) Uninstall                                alibodma-vpn uninstall
-  ────────────────────────────────────────────────────────────────────────────
-   3) Set panel login                          alibodma-vpn panel
-   4) View panel info                          alibodma-vpn panel-info
-  ────────────────────────────────────────────────────────────────────────────
-   5) Status                                   alibodma-vpn status
-   6) Start                                    alibodma-vpn start
-   7) Stop                                     alibodma-vpn stop
-   8) Restart                                  alibodma-vpn restart
-   9) Show the log                             alibodma-vpn logs
-  ────────────────────────────────────────────────────────────────────────────
-  10) Enable autostart                         alibodma-vpn enable
-  11) Disable autostart                        alibodma-vpn disable
-  ────────────────────────────────────────────────────────────────────────────
-  12) Add a Firefox Account                    alibodma-vpn add-account
-  13) List the accounts                        alibodma-vpn list-accounts
-  ────────────────────────────────────────────────────────────────────────────
-  Enter a number [0-13]:
-```
-
-## روترهای OpenWrt
-
-برای نصب روی روتر OpenWrt، [راهنمای OpenWrt](../OPENWRT.md) را ببینید.
-
-<div dir="rtl">
-
-## سلب مسئولیت
-
-این برنامه یک کلاینت مستقل و غیررسمی است که توسعه‌دهنده خودش آن را ساخته و نگهداری می‌کند. محصول موزیلا نیست: موزیلا آن را نساخته، مالک آن نیست، از آن حمایت نمی‌کند، آن را تایید نکرده و هیچ نقشی در ساخت یا پشتیبانی آن ندارد. سؤال‌ها و مشکلات این برنامه را در همین مخزن مطرح کنید، نه با موزیلا.
-
-شما با اکانت موزیلای خودتان وارد می‌شوید. شرایط، سهمیه و دسترسی اکانت را موزیلا تعیین می‌کند. رمز و اطلاعات ورود شما فقط روی دستگاه خودتان می‌ماند.
+ساخته‌شده با تلاش **Alibodama** · [GitHub](https://github.com/Alibodama)
 
 </div>
