@@ -43,49 +43,59 @@ Future<void> _pump(WidgetTester tester, Size size) async {
 }
 
 void main() {
-  testWidgets('the redesigned phone shell opens on the connection shield',
+  testWidgets('the phone shell shows the current connection console',
       (tester) async {
     await _pump(tester, const Size(390, 844));
-    expect(find.text('NETWORK UNPROTECTED'), findsNothing);
-    expect(find.text('NEGOTIATING ROUTE'), findsOneWidget);
-    expect(find.text('Connect'), findsOneWidget);
-    expect(find.byIcon(Icons.alt_route_rounded), findsOneWidget);
-    expect(find.byIcon(Icons.shield_outlined), findsOneWidget);
-    expect(find.byIcon(Icons.tune_rounded), findsOneWidget);
-    expect(find.text('COMMAND DECK'), findsOneWidget);
-  });
-
-  testWidgets('settings has its new sections and no About destination',
-      (tester) async {
-    await _pump(tester, const Size(390, 844));
-    await tester.tap(find.byIcon(Icons.tune_rounded));
-    await tester.pump(const Duration(milliseconds: 400));
-    expect(find.text('Control room'), findsOneWidget);
-    expect(find.text('Look & feel'), findsOneWidget);
-    expect(find.text('Tunnel'), findsOneWidget);
-    expect(find.text('Network'), findsOneWidget);
-    expect(find.text('Routines'), findsOneWidget);
+    expect(find.text('Finding a safe route…'), findsOneWidget);
+    expect(find.text('Disconnect'), findsOneWidget);
+    expect(find.text('Connecting'), findsOneWidget);
+    expect(find.byIcon(Icons.lock_open_rounded), findsOneWidget);
     await tester.scrollUntilVisible(
-      find.text('Lab'),
-      300,
+      find.text('Shortcuts'),
+      240,
       scrollable: find.byType(Scrollable).first,
     );
-    expect(find.text('Vault'), findsOneWidget);
-    expect(find.text('Lab'), findsOneWidget);
+    expect(find.text('Shortcuts'), findsOneWidget);
+    expect(find.text('Your route'), findsOneWidget);
+  });
+
+  testWidgets('settings exposes the current sections and no About page',
+      (tester) async {
+    await _pump(tester, const Size(390, 844));
+    await tester.tap(find.text('Settings').last);
+    await tester.pump(const Duration(milliseconds: 400));
+
+    expect(find.text('Make Alibodama yours'), findsOneWidget);
+    expect(find.text('Explore settings'), findsOneWidget);
+    for (final section in [
+      'Appearance',
+      'Connection',
+      'Network',
+      'Automations',
+      'Data & backup',
+      'Advanced',
+    ]) {
+      await tester.scrollUntilVisible(
+        find.text(section),
+        240,
+        scrollable: find.byType(Scrollable).first,
+      );
+      expect(find.text(section), findsOneWidget);
+    }
     expect(find.text('About'), findsNothing);
   });
 
-  testWidgets('the desktop shell uses the Alam workspace panel',
+  testWidgets('the desktop shell uses the Alibodama workspace',
       (tester) async {
     await _pump(tester, const Size(1200, 850));
-    expect(find.text('ALAM'), findsNWidgets(2));
-    expect(find.text('PRIVATE NETWORK'), findsOneWidget);
-    expect(find.text('COMMAND DECK'), findsOneWidget);
+    expect(find.text('alam'), findsOneWidget);
+    expect(find.text('private by design'), findsOneWidget);
+    expect(find.text('Your route'), findsOneWidget);
     await tester.scrollUntilVisible(
-      find.text('SESSION DATA'),
+      find.text('Shortcuts'),
       300,
       scrollable: find.byType(Scrollable).first,
     );
-    expect(find.text('SESSION DATA'), findsOneWidget);
+    expect(find.text('Shortcuts'), findsOneWidget);
   });
 }
