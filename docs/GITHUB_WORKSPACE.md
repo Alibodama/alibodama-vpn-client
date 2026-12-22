@@ -21,8 +21,10 @@ Repository agents are stored in `.github/agents/*.agent.md`. On GitHub, open the
 - `publish-version.yml`: creates and dispatches a versioned release build after CI.
 - `docker.yml`: builds the Linux core container.
 - `codeql.yml`: CodeQL analysis for Go and Java/Kotlin.
-- `dependency-review.yml`: blocks newly introduced high-severity dependency vulnerabilities on pull requests.
+- `dependency-review.yml`: reviews changed dependency manifests and blocks newly introduced high-severity vulnerabilities.
 - `scorecard.yml`: weekly OpenSSF supply-chain security analysis.
+
+**Dependency Review prerequisite:** GitHub reported that Dependency Graph is not enabled for this repository. Open **Settings → Security → Code security and analysis** and enable **Dependency graph** first. Dependency Review is intentionally limited to dependency-manifest pull requests so unrelated documentation and code changes are not marked red while the setting is off.
 
 ## Projects
 The repository setting permits Projects, but the available GitHub connection cannot create a GitHub Projects V2 board. To create it:
