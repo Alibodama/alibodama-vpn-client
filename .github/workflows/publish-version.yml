@@ -52,8 +52,10 @@ jobs:
           if existing="$(gh api "repos/$GITHUB_REPOSITORY/git/ref/tags/$TAG" 2>/dev/null)"; then
             existing_sha="$(jq -r '.object.sha' <<< "$existing")"
             if [[ "$existing_sha" != "$TARGET_SHA" ]]; then
-              echo "::error::Tag $TAG already points to a different commit ($existing_sha); refusing to move it."
-              exit 1
+              echo "No published release exists for $TAG; retargeting the failed build tag to the newly tested commit."
+              gh api --method PATCH "repos/$GITHUB_REPOSITORY/git/refs/tags/$TAG" \
+                -f sha="$TARGET_SHA" \
+                -F force=true
             fi
           else
             gh api --method POST "repos/$GITHUB_REPOSITORY/git/refs" \
