@@ -74,7 +74,7 @@
 </thead>
 <tbody align="right">
 <tr><td>اندروید</td><td><a href="https://github.com/alibodama/alibodma-vpn-client/releases/latest/download/Alibodma-VPN-Android-arm64-v8a.apk"><img src="https://img.shields.io/badge/APK-ARM64-2da44e?logo=android&logoColor=white" alt="APK ARM64"></a></td></tr>
-<tr><td>اندروید TV</td><td>نسخهٔ ARM64 روی دستگاه‌های ۶۴بیتی سازگار</td></tr>
+<tr><td>اندروید TV</td><td>نسخه ARM64 روی دستگاه‌های ۶۴بیتی سازگار</td></tr>
 <tr><td>ویندوز</td><td><a href="https://github.com/alibodama/alibodma-vpn-client/releases/latest/download/Alibodma-VPN-Windows-Setup-x64.exe"><img src="https://img.shields.io/badge/Setup-x64-0550ae?logo=windows&logoColor=white" alt="Setup x64"></a><br><a href="https://github.com/alibodama/alibodma-vpn-client/releases/latest/download/Alibodma-VPN-Windows-x64.zip"><img src="https://img.shields.io/badge/Portable-x64-0969da" alt="Portable x64"></a></td></tr>
 <tr><td>مک</td><td><a href="https://github.com/alibodama/alibodma-vpn-client/releases/latest/download/Alibodma-VPN-macOS.dmg"><img src="https://img.shields.io/badge/DMG-Universal-24292f?logo=apple&logoColor=white" alt="DMG Universal"></a></td></tr>
 <tr><td rowspan="3">لینوکس</td><td><a href="https://github.com/alibodama/alibodma-vpn-client/releases/latest/download/Alibodma-VPN-Linux-x86_64.AppImage"><img src="https://img.shields.io/badge/AppImage-x86__64-d1580a?logo=linux&logoColor=white" alt="AppImage x86_64"></a><br><a href="https://github.com/alibodama/alibodma-vpn-client/releases/latest/download/Alibodma-VPN-Linux-aarch64.AppImage"><img src="https://img.shields.io/badge/AppImage-ARM64-d1580a?logo=linux&logoColor=white" alt="AppImage ARM64"></a></td></tr>
