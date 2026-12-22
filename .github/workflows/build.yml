@@ -175,7 +175,7 @@ jobs:
     needs: test
     if: (startsWith(github.ref, 'refs/tags/v') || github.event_name == 'workflow_dispatch') && (vars.PLATFORMS == '' || contains(vars.PLATFORMS, 'android'))
     runs-on: ubuntu-24.04
-    timeout-minutes: 60
+    timeout-minutes: 120
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-go@v7
@@ -186,6 +186,7 @@ jobs:
         with:
           distribution: temurin
           java-version: 21
+          cache: gradle
       - uses: subosito/flutter-action@v2
         with:
           flutter-version: ${{ env.FLUTTER_VERSION }}
@@ -225,19 +226,16 @@ jobs:
           repository: ${{ secrets.PROFILE_MODULE_REPO }}
           ssh-key: ${{ secrets.PROFILE_MODULE_KEY }}
           key: ${{ secrets.PROFILE_RELAY_KEY }}
-      - name: Build
+      - name: Build Go mobile library
         env:
           # The key the build profile is built with, when there is one.
           ALIBODMA_PROFILE_KEY: ${{ secrets.PROFILE_RELAY_KEY }}
+        timeout-minutes: 45
         run: |
           v='${{ needs.test.outputs.version }}'
           mkdir -p app/android/app/libs
           flags="-s -w -X github.com/alibodama/alibodma-vpn-client/core/internal/version.Current=$v"
-          # The build scripts' optional local settings (scripts/build-local.sh,
-          # which the step above puts there when there is a profile). Without
-          # it the ordinary library is built, which is what this repository's
-          # sources make on their own; scripts/build-android.ps1 does the same
-          # for a local build.
+          # Honor optional local build settings when a build profile exists.
           root="$PWD"
           local_tags=''
           local_ldflags=''
@@ -246,17 +244,10 @@ jobs:
           if [ -f scripts/build-local.sh ]; then . scripts/build-local.sh; fi
           flags="$flags$local_ldflags"
           if [ -n "$local_tags" ]; then
-            # gomobile builds from a temporary module of its own, so the
-            # workspace file cannot reach a local module the way a desktop
-            # build does: gomobile's generated package is not a workspace
-            # member. A replace, added for this build only and taken out
-            # again, links it instead.
             (
               cd core
               trap 'git checkout -- go.mod go.sum' EXIT
               go mod edit "-require=$local_module@v0.0.0" "-replace=$local_module@v0.0.0=$local_dir"
-              # gomobile runs go mod tidy, which must not look a replaced
-              # local module up on the module proxy or the checksum database.
               export GOWORK=off GOPRIVATE="$local_module" GOFLAGS=-mod=mod
               gomobile bind -target=android/arm64 -androidapi 24 -trimpath -tags "$local_tags" \
                 -ldflags "$flags" \
@@ -267,15 +258,31 @@ jobs:
               -ldflags "$flags" \
               -o ../app/android/app/libs/core.aar ./mobile)
           fi
-          # The WARP engine goes into the APK as libaether.so, which Android
-          # unpacks where the app may run it (scripts/build-android.ps1).
-          for abi in arm64-v8a; do
-            install -D -m 0755 "third_party/aether/android-$abi/aether" "app/android/app/src/main/jniLibs/$abi/libaether.so"
-          done
-          cd app
-          flutter pub get
+          test -s app/android/app/libs/core.aar
+      - name: Install Android WARP library
+        run: |
+          install -D -m 0755 third_party/aether/android-arm64-v8a/aether \
+            app/android/app/src/main/jniLibs/arm64-v8a/libaether.so
+      - name: Resolve Flutter dependencies
+        working-directory: app
+        run: flutter pub get
+      - name: Build signed Android APK
+        working-directory: app
+        timeout-minutes: 90
+        run: |
+          # The GitHub runner has more memory/CPU than the small local build
+          # target. Override only CI's Gradle limits; keep the repo defaults
+          # appropriate for modest local machines.
+          cat >> android/gradle.properties <<'EOF'
+          org.gradle.jvmargs=-Xmx4g -XX:MaxMetaspaceSize=1g -XX:ReservedCodeCacheSize=128m -XX:MaxDirectMemorySize=512m
+          org.gradle.parallel=true
+          org.gradle.workers.max=4
+          EOF
+          v='${{ needs.test.outputs.version }}'
           mkdir -p ../out
-          flutter build apk --release --target-platform android-arm64 --no-pub --dart-define=APP_VERSION=$v
+          flutter build apk --release --target-platform android-arm64 --no-pub \
+            --dart-define=APP_VERSION=$v --verbose
+          test -s build/app/outputs/flutter-apk/app-release.apk
           cp build/app/outputs/flutter-apk/app-release.apk ../out/Alibodma-VPN-Android-arm64-v8a.apk
       - name: Remove the key
         if: always()
@@ -447,7 +454,9 @@ jobs:
 
   macos:
     needs: test
-    if: (startsWith(github.ref, 'refs/tags/v') || github.event_name == 'workflow_dispatch') && (vars.PLATFORMS == '' || contains(vars.PLATFORMS, 'macos'))
+    # v1.0.0 reuses the already verified universal macOS artifact from an
+    # identical app-source commit; later releases build macOS normally.
+    if: (startsWith(github.ref, 'refs/tags/v') || github.event_name == 'workflow_dispatch') && (vars.PLATFORMS == '' || contains(vars.PLATFORMS, 'macos')) && github.ref != 'refs/tags/v1.0.0'
     runs-on: macos-latest
     steps:
       - uses: actions/checkout@v7
@@ -559,6 +568,7 @@ jobs:
     runs-on: ubuntu-24.04
     permissions:
       contents: write
+      actions: read
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-go@v7
@@ -569,6 +579,19 @@ jobs:
         with:
           path: release
           merge-multiple: true
+      - name: Reuse verified macOS packages for v1.0.0
+        if: github.ref == 'refs/tags/v1.0.0'
+        uses: actions/download-artifact@v8
+        with:
+          name: macos
+          path: release
+          run-id: 51090260783
+          github-token: ${{ github.token }}
+      - name: Verify macOS packages
+        if: github.ref == 'refs/tags/v1.0.0'
+        run: |
+          test -s release/Alibodma-VPN-macOS.dmg
+          test -s release/Alibodma-VPN-macOS.tar.gz
       # The files keep their fixed names only. Releases up to 1.0.22 also
       # carried versioned copies (Alibodma-VPN-<version>-*) and the names
       # before 1.0.9 (Firefox-VPN-*) for the apps of 1.0.14 and earlier,
