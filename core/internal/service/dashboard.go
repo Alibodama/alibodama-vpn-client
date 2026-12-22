@@ -192,7 +192,7 @@ const appPath = "/app/"
 func (s *dashboardServer) handler() http.Handler {
 	mux := http.NewServeMux()
 	static, _ := fs.Sub(webFiles, "web")
-	mux.Handle("GET "+appPath, http.StripPrefix(appPath, http.FileServerFS(static)))
+	mux.Handle("GET "+appPath, http.StripPrefix(strings.TrimSuffix(appPath, "/"), http.FileServerFS(static)))
 	mux.HandleFunc("GET "+appPath+"flags/{file}", s.handleFlag)
 	mux.HandleFunc("GET "+appPath+"login/{code}", s.handleLinkLogin)
 	mux.HandleFunc("GET /{$}", s.handleRoot)
