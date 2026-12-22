@@ -24,8 +24,8 @@ func TestTrayIcons(t *testing.T) {
 		if _, _, _, a := img.At(0, 0).RGBA(); a != 0 {
 			t.Fatalf("%s: the corner should be transparent", name)
 		}
-		if r, g, b, _ := img.At(16, 13).RGBA(); r>>8 < 0xf0 || g>>8 < 0xf0 || b>>8 < 0xf0 {
-			t.Fatalf("%s: the middle should be the white bar", name)
+		if r, g, b, a := img.At(14, 13).RGBA(); r>>8 < 0xc0 || g>>8 < 0xc0 || b>>8 < 0xc0 || a>>8 < 0xf0 {
+			t.Fatalf("%s: the middle should contain the light upright mark", name)
 		}
 		ico, err := trayFiles.ReadFile("tray/" + name + ".ico")
 		if err != nil || !bytes.Equal(ico[:4], []byte{0, 0, 1, 0}) {

@@ -783,7 +783,7 @@ class _CommandDeck extends StatelessWidget {
             physics: const NeverScrollableScrollPhysics(),
             mainAxisSpacing: 8,
             crossAxisSpacing: 8,
-            childAspectRatio: wide ? 1.1 : 1.72,
+            childAspectRatio: wide ? 1.1 : 1.65,
             children: [
               for (var i = 0; i < commands.length; i++)
                 _CommandTile(
