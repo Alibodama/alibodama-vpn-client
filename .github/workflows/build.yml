@@ -175,6 +175,7 @@ jobs:
     needs: test
     if: (startsWith(github.ref, 'refs/tags/v') || github.event_name == 'workflow_dispatch') && (vars.PLATFORMS == '' || contains(vars.PLATFORMS, 'android'))
     runs-on: ubuntu-24.04
+    timeout-minutes: 60
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-go@v7
@@ -217,7 +218,7 @@ jobs:
       - name: WARP engine
         uses: ./.github/actions/warp-engine
         with:
-          platforms: android-arm64-v8a.tar.gz=android-arm64-v8a android-armeabi-v7a.tar.gz=android-armeabi-v7a android-x86_64.tar.gz=android-x86_64
+          platforms: android-arm64-v8a.tar.gz=android-arm64-v8a
       - name: Build profile
         uses: ./.github/actions/build-profile
         with:
@@ -257,29 +258,25 @@ jobs:
               # gomobile runs go mod tidy, which must not look a replaced
               # local module up on the module proxy or the checksum database.
               export GOWORK=off GOPRIVATE="$local_module" GOFLAGS=-mod=mod
-              gomobile bind -target=android -androidapi 24 -trimpath -tags "$local_tags" \
+              gomobile bind -target=android/arm64 -androidapi 24 -trimpath -tags "$local_tags" \
                 -ldflags "$flags" \
                 -o ../app/android/app/libs/core.aar ./mobile
             )
           else
-            (cd core && gomobile bind -target=android -androidapi 24 -trimpath \
+            (cd core && gomobile bind -target=android/arm64 -androidapi 24 -trimpath \
               -ldflags "$flags" \
               -o ../app/android/app/libs/core.aar ./mobile)
           fi
           # The WARP engine goes into the APK as libaether.so, which Android
           # unpacks where the app may run it (scripts/build-android.ps1).
-          for abi in arm64-v8a armeabi-v7a x86_64; do
+          for abi in arm64-v8a; do
             install -D -m 0755 "third_party/aether/android-$abi/aether" "app/android/app/src/main/jniLibs/$abi/libaether.so"
           done
           cd app
           flutter pub get
           mkdir -p ../out
-          flutter build apk --release --split-per-abi --dart-define=APP_VERSION=$v
-          for abi in arm64-v8a armeabi-v7a x86_64; do
-            cp "build/app/outputs/flutter-apk/app-$abi-release.apk" "../out/Alibodma-VPN-Android-$abi.apk"
-          done
-          flutter build apk --release --dart-define=APP_VERSION=$v
-          cp build/app/outputs/flutter-apk/app-release.apk ../out/Alibodma-VPN-Android-universal.apk
+          flutter build apk --release --target-platform android-arm64 --no-pub --dart-define=APP_VERSION=$v
+          cp build/app/outputs/flutter-apk/app-release.apk ../out/Alibodma-VPN-Android-arm64-v8a.apk
       - name: Remove the key
         if: always()
         run: rm -f app/android/release.jks app/android/key.properties
