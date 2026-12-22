@@ -10,9 +10,11 @@
 
 [دانلود آخرین نسخه](https://github.com/Alibodama/alibodama-vpn-client/releases/latest) · [مخزن GitHub](https://github.com/Alibodama/alibodama-vpn-client) · [گزارش مشکل](https://github.com/Alibodama/alibodama-vpn-client/issues)
 
+[Issues](https://github.com/Alibodama/alibodama-vpn-client/issues) · [Pull Requests](https://github.com/Alibodama/alibodama-vpn-client/pulls) · [Actions](https://github.com/Alibodama/alibodama-vpn-client/actions) · [Projects](https://github.com/Alibodama/alibodama-vpn-client/projects) · [Wiki](https://github.com/Alibodama/alibodama-vpn-client/wiki) · [Security](https://github.com/Alibodama/alibodama-vpn-client/security) · [Insights](https://github.com/Alibodama/alibodama-vpn-client/pulse) · [پروفایل Agentها](https://github.com/Alibodama/alibodama-vpn-client/tree/main/.github/agents) · [راهنمای فضای کاری GitHub](../GITHUB_WORKSPACE.md)
+
 </div>
 
-> **پروژه‌ای مستقل و غیررسمی:** این برنامه توسط Alibodama توسعه داده می‌شود و محصول موزیلا، Guardian، Fastly یا Cloudflare نیست. این شرکت‌ها سازنده، مالک، حامی یا تأییدکننده این پروژه نیستند.
+> **پروژه‌ای مستقل و غیررسمی:** این برنامه توسط Alibodama توسعه داده می‌شود و محصول موزیلا، Guardian، Fastly یا Cloudflare نیست. این شرکت‌ها سازنده، مالک، حامی یا تاییدکننده این پروژه نیستند.
 
 ## معرفی
 
@@ -24,7 +26,7 @@
 
 - پشتیبانی از **Android، Windows، macOS و Linux**.
 - داشبورد اتصال، وضعیت حساب، سلامت مسیر و ابزارهای عیب‌یابی.
-- انتخاب موقعیت جغرافیایی، جست‌وجو، علاقه‌مندی‌ها و انتخاب خودکار مسیر سریع‌تر بر اساس تأخیر اندازه‌گیری‌شده.
+- انتخاب موقعیت جغرافیایی، جست‌وجو، علاقه‌مندی‌ها و انتخاب خودکار مسیر سریع‌تر بر اساس تاخیر اندازه‌گیری‌شده.
 - ورود با Firefox Account و مدیریت چند حساب.
 - پایش سهمیه، تمدید نشست و جابه‌جایی حساب در صورت وجود حساب قابل استفاده دیگر.
 - پراکسی محلی **SOCKS5 و HTTP** برای برنامه‌های سازگار.
@@ -60,7 +62,7 @@
 1. فایل APK با معماری `arm64-v8a` را از [صفحه Releases](https://github.com/Alibodama/alibodama-vpn-client/releases/latest) دانلود کنید. نسخه `v1.0.0` به اندروید ۷ به بالا (API 24+) و دستگاه ARM64 نیاز دارد و APK سی‌ودوبیتی در این انتشار وجود ندارد.
 2. فایل را نصب کنید. ممکن است اندروید اجازه نصب از مرورگر یا فایل‌منیجر را درخواست کند.
 3. برنامه را باز کنید و با یک Firefox Account واجد شرایط وارد شوید.
-4. درخواست مجوز اتصال VPN اندروید را تأیید کنید.
+4. درخواست مجوز اتصال VPN اندروید را تایید کنید.
 5. موقعیت دلخواه را انتخاب کنید یا حالت خودکار/سریع‌ترین را بزنید و اتصال را برقرار کنید.
 
 نسخه اندروید از سرویس VPN خود سیستم‌عامل استفاده می‌کند و قابلیت‌هایی مانند مستثنا کردن برنامه‌ها و کاشی Quick Settings را در دستگاه‌های سازگار ارائه می‌دهد.
@@ -70,13 +72,13 @@
 1. نصب‌کننده x64 یا فایل ZIP قابل حمل را از [صفحه Releases](https://github.com/Alibodama/alibodama-vpn-client/releases/latest) دریافت کنید.
 2. نصب‌کننده را اجرا کنید یا فایل ZIP را در پوشه دلخواه استخراج کنید.
 3. برنامه را باز کرده و ورود با Firefox Account را کامل کنید.
-4. موقعیت را انتخاب و اتصال را برقرار کنید. در صورت نمایش درخواست مجوز شبکه یا TUN، آن را بررسی و تأیید کنید.
+4. موقعیت را انتخاب و اتصال را برقرار کنید. در صورت نمایش درخواست مجوز شبکه یا TUN، آن را بررسی و تایید کنید.
 
 حالت مسیریابی و پراکسی سیستم در ویندوز قابل تنظیم است. برای جزئیات به [راهنمای اپراتور](../../core/doc/OPERATOR.md) مراجعه کنید.
 
 ### macOS و Linux
 
-بسته متناسب با سیستم‌عامل و معماری خود را از [صفحه Releases](https://github.com/Alibodama/alibodama-vpn-client/releases/latest) دریافت کنید. برنامه را اجرا کنید، ورود را کامل کنید و مجوزهای احتمالی سیستم‌عامل را تأیید کنید. برای استفاده سروری یا روتر، از هسته Go استفاده می‌شود؛ راهنمای [Docker](../DOCKER.md) و [OpenWrt](../OPENWRT.md) را ببینید.
+بسته متناسب با سیستم‌عامل و معماری خود را از [صفحه Releases](https://github.com/Alibodama/alibodama-vpn-client/releases/latest) دریافت کنید. برنامه را اجرا کنید، ورود را کامل کنید و مجوزهای احتمالی سیستم‌عامل را تایید کنید. برای استفاده سروری یا روتر، از هسته Go استفاده می‌شود؛ راهنمای [Docker](../DOCKER.md) و [OpenWrt](../OPENWRT.md) را ببینید.
 
 ## آدرس‌های محلی
 
@@ -157,7 +159,7 @@ flutter test
 
 ## مشارکت و مجوز
 
-گزارش خطا و پیشنهاد قابلیت از طریق [Issues](https://github.com/Alibodama/alibodama-vpn-client/issues) و Pull Request پذیرفته می‌شود. لطفاً تغییرات رفتاری را همراه تست و مستندات مربوطه ارسال کنید و هیچ اطلاعات محرمانه یا فایل Build شده‌ای را به مخزن اضافه نکنید.
+گزارش خطا و پیشنهاد قابلیت از طریق [Issues](https://github.com/Alibodama/alibodama-vpn-client/issues) و Pull Request پذیرفته می‌شود. لطفا تغییرات رفتاری را همراه تست و مستندات مربوطه ارسال کنید و هیچ اطلاعات محرمانه یا فایل Build شده‌ای را به مخزن اضافه نکنید.
 
 این پروژه تحت مجوز **GNU GPL v3.0 (GPL-3.0)** منتشر می‌شود. متن مجوز در فایل [`LICENSE`](../../LICENSE) قرار دارد.
 

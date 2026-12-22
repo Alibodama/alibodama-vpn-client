@@ -33,6 +33,18 @@
   · <a href="docs/SECRETS.md">Secrets &amp; release configuration</a>
 </p>
 
+<p align="center">
+  <a href="https://github.com/Alibodama/alibodama-vpn-client/issues">Issues</a> ·
+  <a href="https://github.com/Alibodama/alibodama-vpn-client/pulls">Pull requests</a> ·
+  <a href="https://github.com/Alibodama/alibodama-vpn-client/actions">Actions</a> ·
+  <a href="https://github.com/Alibodama/alibodama-vpn-client/projects">Projects</a> ·
+  <a href="https://github.com/Alibodama/alibodama-vpn-client/wiki">Wiki</a> ·
+  <a href="https://github.com/Alibodama/alibodama-vpn-client/security">Security</a> ·
+  <a href="https://github.com/Alibodama/alibodama-vpn-client/pulse">Insights</a> ·
+  <a href="https://github.com/Alibodama/alibodama-vpn-client/tree/main/.github/agents">Agent profiles</a> ·
+  <a href="docs/GITHUB_WORKSPACE.md">GitHub workspace guide</a>
+</p>
+
 ---
 
 > **Unofficial community project.** Alibodama VPN is independently developed and is not made, owned, sponsored, endorsed, or supported by Mozilla, Guardian, Fastly, or Cloudflare. Product names and trademarks belong to their respective owners.

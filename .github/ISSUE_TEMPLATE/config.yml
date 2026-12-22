@@ -1,0 +1,8 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Security vulnerability reporting
+    url: https://github.com/Alibodama/alibodama-vpn-client/security/policy
+    about: Do not post exploitable vulnerabilities, tokens, passwords or private logs in public issues.
+  - name: Installation and troubleshooting guide
+    url: https://github.com/Alibodama/alibodama-vpn-client/tree/main/docs/wiki
+    about: Check the project guides before opening a support issue.
