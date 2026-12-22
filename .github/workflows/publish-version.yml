@@ -65,6 +65,20 @@ jobs:
 
           echo "dispatch=true" >> "$GITHUB_OUTPUT"
 
+      - name: Cancel stale builds for this unpublished version
+        if: steps.tag.outputs.dispatch == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: v${{ steps.version.outputs.version }}
+        shell: bash
+        run: |
+          stale="$(gh api "repos/$GITHUB_REPOSITORY/actions/runs?branch=$TAG&per_page=50" \
+            --jq '.workflow_runs[] | select(.path == ".github/workflows/build.yml" and (.status == "queued" or .status == "in_progress")) | .id')"
+          while IFS= read -r run_id; do
+            [ -n "$run_id" ] || continue
+            gh api --method POST "repos/$GITHUB_REPOSITORY/actions/runs/$run_id/cancel"
+          done <<< "$stale"
+
       - name: Start the multi-platform release build
         if: steps.tag.outputs.dispatch == 'true'
         env:
