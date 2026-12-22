@@ -41,7 +41,9 @@
   <a href="https://github.com/Alibodama/alibodama-vpn-client/wiki">Wiki</a> ·
   <a href="https://github.com/Alibodama/alibodama-vpn-client/security">Security</a> ·
   <a href="https://github.com/Alibodama/alibodama-vpn-client/pulse">Insights</a> ·
+  <a href="https://github.com/Alibodama/alibodama-vpn-client/agents">Agents</a> ·
   <a href="https://github.com/Alibodama/alibodama-vpn-client/tree/main/.github/agents">Agent profiles</a> ·
+  <a href="https://github.com/Alibodama/alibodama-vpn-client/settings">Settings</a> ·
   <a href="docs/GITHUB_WORKSPACE.md">GitHub workspace guide</a>
 </p>
 

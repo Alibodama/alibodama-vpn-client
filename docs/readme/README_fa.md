@@ -10,7 +10,7 @@
 
 [دانلود آخرین نسخه](https://github.com/Alibodama/alibodama-vpn-client/releases/latest) · [مخزن GitHub](https://github.com/Alibodama/alibodama-vpn-client) · [گزارش مشکل](https://github.com/Alibodama/alibodama-vpn-client/issues)
 
-[Issues](https://github.com/Alibodama/alibodama-vpn-client/issues) · [Pull Requests](https://github.com/Alibodama/alibodama-vpn-client/pulls) · [Actions](https://github.com/Alibodama/alibodama-vpn-client/actions) · [Projects](https://github.com/Alibodama/alibodama-vpn-client/projects) · [Wiki](https://github.com/Alibodama/alibodama-vpn-client/wiki) · [Security](https://github.com/Alibodama/alibodama-vpn-client/security) · [Insights](https://github.com/Alibodama/alibodama-vpn-client/pulse) · [پروفایل Agentها](https://github.com/Alibodama/alibodama-vpn-client/tree/main/.github/agents) · [راهنمای فضای کاری GitHub](../GITHUB_WORKSPACE.md)
+[Issues](https://github.com/Alibodama/alibodama-vpn-client/issues) · [Pull Requests](https://github.com/Alibodama/alibodama-vpn-client/pulls) · [Actions](https://github.com/Alibodama/alibodama-vpn-client/actions) · [Projects](https://github.com/Alibodama/alibodama-vpn-client/projects) · [Wiki](https://github.com/Alibodama/alibodama-vpn-client/wiki) · [Security](https://github.com/Alibodama/alibodama-vpn-client/security) · [Insights](https://github.com/Alibodama/alibodama-vpn-client/pulse) · [Agents](https://github.com/Alibodama/alibodama-vpn-client/agents) · [پروفایل Agentها](https://github.com/Alibodama/alibodama-vpn-client/tree/main/.github/agents) · [Settings](https://github.com/Alibodama/alibodama-vpn-client/settings) · [راهنمای فضای کاری GitHub](../GITHUB_WORKSPACE.md)
 
 </div>
 
