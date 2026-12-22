@@ -56,7 +56,7 @@ The client uses Firefox Account authentication for the upstream proxy service. A
 
 ## Downloads
 
-Release packages are published by GitHub Actions when a matching version tag is pushed. Until the first successful tagged release, the Downloads links will show an empty release page.
+Release packages are published by GitHub Actions when a matching version tag is pushed. The current stable release is available from the GitHub Releases page.
 
 **In-app update behavior:** this source currently has its GitHub self-updater disabled (`githubRepo` is empty in `app/lib/app_info.dart`) and its default update-manifest URL points to the separate `alibodma-org/update-manifests` project. Publishing a release in this repository does not, by itself, make installed clients offer that release as an update. Review the release/manifest setup in `core/doc/DEVELOPMENT.md` before promising automatic updates or changing these endpoints.
 
