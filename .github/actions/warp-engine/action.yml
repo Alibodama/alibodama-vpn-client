@@ -22,7 +22,7 @@ runs:
     - shell: bash
       env:
         PLATFORMS: ${{ inputs.platforms }}
-        RELEASE: https://github.com/alibodma-org/Aether/releases/download/alibodma-v2.4.0-1
+        RELEASE: https://github.com/arman-org/Aether/releases/download/arman-v2.4.0-1
       run: |
         set -euo pipefail
         pinned() {
