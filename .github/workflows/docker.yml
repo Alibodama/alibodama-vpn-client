@@ -19,9 +19,7 @@ on:
         type: boolean
         default: false
 
-permissions:
-  contents: read
-  packages: write
+permissions: {}
 
 concurrency:
   group: docker-${{ github.ref }}
@@ -30,6 +28,9 @@ concurrency:
 jobs:
   image:
     runs-on: ubuntu-24.04
+    permissions:
+      contents: read
+      packages: write
     steps:
       - uses: actions/checkout@v7
 
