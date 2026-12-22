@@ -6,9 +6,7 @@ on:
     types: [completed]
     branches: [main]
 
-permissions:
-  contents: write
-  actions: write
+permissions: {}
 
 jobs:
   tag-and-release:
@@ -17,12 +15,27 @@ jobs:
       github.event.workflow_run.conclusion == 'success' &&
       github.event.workflow_run.head_branch == 'main'
     runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+      actions: write
     steps:
-      - name: Check out the exact tested commit
+      - name: Check out the workflow_run default-branch revision
         uses: actions/checkout@v7
         with:
-          ref: ${{ github.event.workflow_run.head_sha }}
           persist-credentials: false
+
+      - name: Verify the checked-out revision is the tested main commit
+        id: tested
+        env:
+          TESTED_SHA: ${{ github.event.workflow_run.head_sha }}
+        run: |
+          set -euo pipefail
+          current="$(git rev-parse HEAD)"
+          if [ "$current" != "$TESTED_SHA" ]; then
+            echo "::error::main advanced after the successful build; refusing to publish an untested revision"
+            exit 1
+          fi
+          echo "sha=$current" >> "$GITHUB_OUTPUT"
 
       - name: Read and validate app version
         id: version
@@ -40,7 +53,7 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
           TAG: v${{ steps.version.outputs.version }}
-          TARGET_SHA: ${{ github.event.workflow_run.head_sha }}
+          TARGET_SHA: ${{ steps.tested.outputs.sha }}
         shell: bash
         run: |
           if gh release view "$TAG" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
