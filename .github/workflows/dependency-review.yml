@@ -3,6 +3,18 @@ name: Dependency Review
 on:
   pull_request:
     branches: [main]
+    paths:
+      - '**/go.mod'
+      - '**/go.sum'
+      - '**/pubspec.yaml'
+      - '**/pubspec.lock'
+      - '**/*.gradle'
+      - '**/*.gradle.kts'
+      - '**/gradle-wrapper.properties'
+      - '**/package.json'
+      - '**/package-lock.json'
+      - '**/yarn.lock'
+      - '**/pnpm-lock.yaml'
   workflow_dispatch:
 
 permissions:
