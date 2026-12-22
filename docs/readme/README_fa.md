@@ -10,6 +10,8 @@
 
 [دانلود آخرین نسخه](https://github.com/Alibodama/alibodama-vpn-client/releases/latest) · [مخزن GitHub](https://github.com/Alibodama/alibodama-vpn-client) · [گزارش مشکل](https://github.com/Alibodama/alibodama-vpn-client/issues)
 
+[Issues](https://github.com/Alibodama/alibodama-vpn-client/issues) · [Pull Requests](https://github.com/Alibodama/alibodama-vpn-client/pulls) · [Actions](https://github.com/Alibodama/alibodama-vpn-client/actions) · [Projects](https://github.com/Alibodama/alibodama-vpn-client/projects) · [Wiki](https://github.com/Alibodama/alibodama-vpn-client/wiki) · [Security](https://github.com/Alibodama/alibodama-vpn-client/security) · [Insights](https://github.com/Alibodama/alibodama-vpn-client/pulse) · [پروفایل Agentها](https://github.com/Alibodama/alibodama-vpn-client/tree/main/.github/agents) · [راهنمای فضای کاری GitHub](../GITHUB_WORKSPACE.md)
+
 </div>
 
 > **پروژه‌ای مستقل و غیررسمی:** این برنامه توسط Alibodama توسعه داده می‌شود و محصول موزیلا، Guardian، Fastly یا Cloudflare نیست. این شرکت‌ها سازنده، مالک، حامی یا تأییدکننده این پروژه نیستند.
