@@ -66,7 +66,7 @@ Release packages are published by GitHub Actions when a matching version tag is 
   </thead>
   <tbody>
     <tr><td>Windows x64</td><td>Portable ZIP and Setup installer</td><td><a href="https://github.com/Alibodama/alibodma-vpn-client/releases/latest">GitHub Releases</a></td></tr>
-    <tr><td>Android</td><td>Universal and ABI-specific APKs</td><td><a href="https://github.com/Alibodama/alibodma-vpn-client/releases/latest">GitHub Releases</a></td></tr>
+    <tr><td>Android</td><td>ARM64 APK for 64-bit Android devices</td><td><a href="https://github.com/Alibodama/alibodma-vpn-client/releases/latest">GitHub Releases</a></td></tr>
     <tr><td>Linux</td><td>tar.gz, AppImage, DEB, and RPM for supported architectures</td><td><a href="https://github.com/Alibodama/alibodma-vpn-client/releases/latest">GitHub Releases</a></td></tr>
     <tr><td>macOS</td><td>DMG and tar.gz</td><td><a href="https://github.com/Alibodama/alibodma-vpn-client/releases/latest">GitHub Releases</a></td></tr>
   </tbody>
