@@ -35,18 +35,6 @@
 - روش‌های بازیابی اتصال مانند پراکسی بالادستی، TLS Fragmentation و رله درخواست‌های API مربوط به Guardian.
 - رابط کاربری بومی‌سازی‌شده در **۱۵ زبان** از جمله فارسی و انگلیسی.
 
-## تصاویر برنامه
-
-<p align="center">
-  <img src="../screenshots/main.webp" width="720" alt="داشبورد دسکتاپ Alibodama VPN">
-</p>
-
-<p align="center">
-  <img src="../screenshots/phone_01.webp" width="220" alt="صفحه اصلی موبایل">
-  <img src="../screenshots/phone_02.webp" width="220" alt="انتخاب موقعیت">
-  <img src="../screenshots/phone_03.webp" width="220" alt="آمار و اطلاعات">
-</p>
-
 ## دانلود
 
 برای دریافت نسخه منتشرشده، وارد صفحه **[GitHub Releases](https://github.com/Alibodama/alibodama-vpn-client/releases/latest)** شوید. فایل‌های پیوست‌شده به همان Release ملاک هستند؛ ممکن است همه بسته‌ها در تمام نسخه‌ها منتشر نشده باشند.
