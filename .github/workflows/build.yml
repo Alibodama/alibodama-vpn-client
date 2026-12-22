@@ -1,4 +1,5 @@
-# Tests every push and pull request. A tag "v<version>" (the version in
+# Tests every push and pull request, including changes to the build workflow itself.
+# A tag "v<version>" (the version in
 # app/pubspec.yaml) also builds Windows, macOS, Android, Linux, and the Linux
 # core, and publishes them as a GitHub release under fixed names, which the
 # README's releases/latest/download links and the update manifest fetch.
